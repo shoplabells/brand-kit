@@ -10,8 +10,8 @@
 <style>
 /* Page colours. Brand colours (swatches, previews, downloads) never change with the theme. */
 :root {
-  --cream: #fff8f1; --blush: #f8dcd8; --rose: #e7a6a1; --mauve: #a8789a; --plum: #4b3a48;
-  --sage: #b9cdb0; --sand: #ecd9c2; --alert: #a8453f;
+  --cream: #fff8f1; --rose: #e7a6a1; --mauve: #a8789a;
+  --sage: #b9cdb0;
   --bg: #fff8f1; --surface: #ffffff; --surface-2: #fffcf9; --ink: #4b3a48; --muted: #6b5a68; --line: #f1e2da;
   --p-blush: #f8dcd8; --p-sage: #b9cdb0; --p-sand: #ecd9c2; --on: #f8dcd8; --no: #a8453f;
   color-scheme: light;
@@ -607,9 +607,7 @@ function appIcon(x, y, size, shape = "ios") {
   const art = shape === "ios" ? appArt(size) : `<g transform="translate(${n2(-72 * sc)} ${n2(-72 * sc)}) scale(${+sc.toFixed(5)})">${androidBg()}${androidFg()}</g>`;
   return `<g transform="translate(${n2(x)} ${n2(y)})"><clipPath id="${id}">${clip}</clipPath><g clip-path="url(#${id})">${art}</g></g>`;
 }
-const flatArcs = `<path d="M10 44a22 22 0 0 1 44 0" fill="none" stroke="${C.rose}" stroke-width="6" stroke-linecap="round"/><path d="M18 44a14 14 0 0 1 28 0" fill="none" stroke="${C.sage}" stroke-width="6" stroke-linecap="round"/><path d="M26 44a6 6 0 0 1 12 0" fill="none" stroke="${C.sand}" stroke-width="6" stroke-linecap="round"/>`;
-// The website's favicon (app/icon.svg, 24 Oct 2026): the outlined rainbow on a cream rounded square. The 16 px
-// favicon.ico size keeps flat bands, since pen lines blur together there.
+// Website favicon previews use the outlined rainbow on cream.
 const favRing = () => doc(64, 64, () => `<rect width="64" height="64" rx="14" fill="${C.cream}"/>` + rainbowAt(32, 33, 62.5, { inkW: 1.6 }));
 const favSquare = (scale) => doc(64, 64, () => `<rect width="64" height="64" fill="${C.cream}"/>` + rainbowAt(32, 33, 36.6 * scale, {}));
 
